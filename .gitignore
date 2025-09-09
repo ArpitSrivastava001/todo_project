@@ -1,0 +1,40 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite database file
+db.sqlite3
+todo.db
+
+# Django specific files
+*.log
+local_settings.py
+
+# Virtual environment folders
+venv/
+env/
+
+# IDE and editor folders/files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Static and media files (if generated locally)
+staticfiles/
+media/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Test and coverage reports
+.coverage
+htmlcov/
+.tox/
+*.cover
+
+# Miscellaneous
+*.egg-info/
+.eggs/

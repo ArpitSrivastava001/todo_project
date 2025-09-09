@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>My To-Do List</h1>
+            <a href="{% url 'add_task' %}" class="btn btn-primary">Add New Task</a>
+        </header>
+
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <main>
+            {% if tasks %}
+            <div class="tasks-grid">
+                {% for task in tasks %}
+                <div class="task-card {% if task.status == 'completed' %}completed{% endif %}">
+                    <h3>{{ task.title }}</h3>
+                    {% if task.description %}
+                    <p class="description">{{ task.description }}</p>
+                    {% endif %}
+                    {% if task.due_date %}
+                    <p class="due-date">Due: {{ task.due_date }}</p>
+                    {% endif %}
+                    <div class="task-meta">
+                        <span class="status status-{{ task.status }}">{{ task.status|title }}</span>
+                        <span class="task-id">ID: {{ task.id }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>No tasks found. <a href="{% url 'add_task' %}">Create your first task</a></p>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+
+</html>
